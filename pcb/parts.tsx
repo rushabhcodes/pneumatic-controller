@@ -1,7 +1,9 @@
 import { Fragment, type ReactNode } from "react"
+import { models } from "./models"
 
 type Pad = readonly [pin: number, x: number, y: number, w: number, h: number, drill?: number]
-type Land = { pads: Pad[]; width: number; height: number; z: number; bodyY?: number }
+type Model = (typeof models)[keyof typeof models]
+type Land = { pads: Pad[]; width: number; height: number; z: number; bodyY?: number; model?: Model }
 export type Part = {
   ref: string
   mpn: string
@@ -15,21 +17,21 @@ export type Part = {
   manual?: boolean
 }
 
-function paired(width: number, height: number, z: number, pads: Pad[]): Land {
-  return { width, height, z, pads }
+function paired(width: number, height: number, z: number, pads: Pad[], model?: Model): Land {
+  return { width, height, z, pads, model }
 }
-export const r0603 = paired(1.6, 0.8, 0.55, [[1,-0.78,0,0.75,0.9],[2,0.78,0,0.75,0.9]])
-export const c0603 = paired(1.6, 0.8, 0.85, [[1,-0.76,0,0.8,0.95],[2,0.76,0,0.8,0.95]])
-export const c1206 = paired(3.2, 1.6, 1.6, [[1,-1.45,0,1.35,1.8],[2,1.45,0,1.35,1.8]])
-export const c1210 = paired(3.2, 2.5, 2.5, [[1,-1.46,0,1.4,2.55],[2,1.46,0,1.4,2.55]])
-export const sod323 = paired(1.7, 1.25, 0.9, [[1,-1.15,0,0.65,0.68],[2,1.15,0,0.65,0.68]])
-export const sma = paired(4.5, 2.6, 2.3, [[1,-2.12,0,1.7,1.7],[2,2.12,0,1.7,1.7]])
-export const smb = paired(4.65, 3.65, 2.3, [[1,-2.32,0,2.15,2.4],[2,2.32,0,2.15,2.4]])
-export const fuse = paired(6.1, 2.5, 2.6, [[1,-2.8,0,2.3,2.7],[2,2.8,0,2.3,2.7]])
+export const r0603 = paired(1.6, 0.8, 0.55, [[1,-0.78,0,0.75,0.9],[2,0.78,0,0.75,0.9]], models.r0603)
+export const c0603 = paired(1.6, 0.8, 0.85, [[1,-0.76,0,0.8,0.95],[2,0.76,0,0.8,0.95]], models.c0603)
+export const c1206 = paired(3.2, 1.6, 1.6, [[1,-1.45,0,1.35,1.8],[2,1.45,0,1.35,1.8]], models.c1206)
+export const c1210 = paired(3.2, 2.5, 2.5, [[1,-1.46,0,1.4,2.55],[2,1.46,0,1.4,2.55]], models.c1210)
+export const sod323 = paired(1.7, 1.25, 0.9, [[1,-1.15,0,0.65,0.68],[2,1.15,0,0.65,0.68]], models.sod323)
+export const sma = paired(4.5, 2.6, 2.3, [[1,-2.12,0,1.7,1.7],[2,2.12,0,1.7,1.7]], models.sma)
+export const smb = paired(4.65, 3.65, 2.3, [[1,-2.32,0,2.15,2.4],[2,2.32,0,2.15,2.4]], models.smb)
+export const fuse = paired(6.1, 2.5, 2.6, [[1,-2.8,0,2.3,2.7],[2,2.8,0,2.3,2.7]], models.fuse)
 export const testpoint = paired(1.15, 1.15, 0.05, [[1,0,0,1.15,1.15]])
 
 export function gullwing(count: number, pitch: number, span: number, length: number, width: number,
-  bodyWidth: number, bodyHeight: number, height: number, ep?: [number, number]): Land {
+  bodyWidth: number, bodyHeight: number, height: number, model: Model, ep?: [number, number]): Land {
   const half = count / 2
   const pads: Pad[] = []
   for (let i = 0; i < half; i++) {
@@ -37,21 +39,21 @@ export function gullwing(count: number, pitch: number, span: number, length: num
     pads.push([i+1, -span/2, y, length, width], [count-i, span/2, y, length, width])
   }
   if (ep) pads.push([count+1,0,0,ep[0],ep[1]])
-  return paired(bodyWidth, bodyHeight, height, pads)
+  return paired(bodyWidth, bodyHeight, height, pads, model)
 }
-export const sot23 = gullwing(6, 0.95, 2.4, 1.1, 0.6, 1.6, 2.9, 1.45)
-export const dcu8 = gullwing(8, 0.5, 2.7, 0.8, 0.29, 2, 2.3, 0.9)
-export const tssop14 = gullwing(14, 0.65, 5.8, 1.5, 0.42, 4.4, 5, 1.2)
-export const hssop14 = gullwing(14, 0.65, 5.8, 1.5, 0.45, 4.4, 5, 1.2, [2.6,2.59])
-export const hssop16 = gullwing(16, 0.65, 5.8, 1.5, 0.45, 4.4, 5, 1.2, [3.3,3.3])
-export const watchdogLand = gullwing(8, 0.65, 2.8, 0.6, 0.31, 3, 3, 1, [1.5,1.75])
+export const sot23 = gullwing(6, 0.95, 2.4, 1.1, 0.6, 1.6, 2.9, 1.45, models.sot23)
+export const dcu8 = gullwing(8, 0.5, 2.7, 0.8, 0.29, 2, 2.3, 0.9, models.dcu8)
+export const tssop14 = gullwing(14, 0.65, 5.8, 1.5, 0.42, 4.4, 5, 1.2, models.tssop14)
+export const hssop14 = gullwing(14, 0.65, 5.8, 1.5, 0.45, 4.4, 5, 1.2, models.hssop14, [2.6,2.59])
+export const hssop16 = gullwing(16, 0.65, 5.8, 1.5, 0.45, 4.4, 5, 1.2, models.hssop16, [3.3,3.3])
+export const watchdogLand = gullwing(8, 0.65, 2.8, 0.6, 0.31, 3, 3, 1, models.watchdog, [1.5,1.75])
 // JST XH horizontal header, with the local +Y axis pointing toward cable entry.
 export const terminal: Land = { ...paired(7.4, 11.5, 5.75, [[1,-1.25,0,1.7,1.7,1],
-  [2,1.25,0,1.7,1.7,1]]), bodyY:3.45 }
+  [2,1.25,0,1.7,1.7,1]], models.terminal), bodyY:3.45 }
 export const xiaoLand = paired(17.8, 21, 4.0, Array.from({length:14}, (_, i) => {
   const left = i < 7
   return [i+1, left ? -7.62 : 7.62, 2.54 * (left ? 3-i : i-10), 1.9, 1.9, 1.0]
-}))
+}), models.xiao)
 
 export function passive(ref: string, mpn: string, value: string, land: Land, x: number, y: number,
   a: string, b: string, rotation = 0): Part {
@@ -121,7 +123,7 @@ export function Component({ part, schX, schY, sheet }: {
     <chip name={part.ref} manufacturerPartNumber={part.mpn || undefined} schX={schX} schY={schY} schPinArrangement={schematicPinArrangement(part)} schSheetName={sheet} schSectionName={`${sheet}Section`}
       pcbX={part.x} pcbY={part.y} pcbRotation={part.rotation ?? 0} pinLabels={pinLabels} pinAttributes={pinAttributes}
       allowOffBoard={part.ref === "U1"}
-      footprint={footprint}/>
+      footprint={footprint} cadModel={part.land.model ?? null}/>
     {Object.entries(part.pins).map(([pin,[, net]]) => net
       ? <Fragment key={pin}><trace from={`.${part.ref} > .pin${pin}`} to={`net.${net}`}/></Fragment>
       : null)}

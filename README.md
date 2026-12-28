@@ -31,4 +31,6 @@ The build command renders PCB, schematic and circuit JSON. Local autorouting can
 | [Cost estimate](docs/cost.md) | Budget assumptions and per-MPN cost inputs |
 | [dist/](dist/) | Generated artifacts for this revision, including firmware UF2 and CAM verification |
 
-The CAM directory is for prototype review. The native tsCircuit schematic has four sheets for [USB and RP2040](dist/schematic-1.svg), [power](dist/schematic-2.svg), [interlocks](dist/schematic-3.svg) and [valve drivers](dist/schematic-4.svg). The 3D GLB consists of component and plug clearance envelopes. Use the printable 1:1 fit template for early bracket, access and standoff checks, then verify with the actual parts.
+The CAM directory is for prototype review. The native tsCircuit schematic has four sheets for [USB and RP2040](dist/schematic-1.svg), [power](dist/schematic-2.svg), [interlocks](dist/schematic-3.svg) and [valve drivers](dist/schematic-4.svg).
+
+Open the **3D** tab in the [published tsCircuit project](https://tscircuit.com/rushabhcodes/pneumatic-controller) to see the assembled board. The viewer uses [3D assets from `tsci import`](pcb/models.ts), including representative package models for parts that share a footprint. The XIAO RP2040 and watchdog use local visual models based on their package dimensions. The [clearance GLB](dist/assembly-envelope.glb) and printable [1:1 fit template](dist/fit-template.svg) are for early bracket, access and standoff checks. Verify mechanical fit with the actual parts.

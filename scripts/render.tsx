@@ -1,4 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises"
+import { isAbsolute, relative } from "node:path"
 import { Circuit } from "tscircuit"
 import { convertCircuitJsonToPcbSvg, convertCircuitJsonToSchematicSvg } from "circuit-to-svg"
 import PneumaticController from "../index.circuit"
@@ -8,6 +9,11 @@ circuit.add(<PneumaticController />)
 if (process.argv.includes("--unrouted")) circuit.pcbRoutingDisabled = true
 await circuit.renderUntilSettled()
 const json = circuit.getCircuitJson()
+for (const item of json) {
+  if (item.type === "cad_component" && item.model_glb_url && isAbsolute(item.model_glb_url)) {
+    item.model_glb_url = relative("dist", item.model_glb_url)
+  }
+}
 const sheets = json.filter(item => item.type === "schematic_sheet")
 await mkdir("dist", {recursive:true})
 await Promise.all([
