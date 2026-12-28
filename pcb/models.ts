@@ -1,3 +1,5 @@
+import pts636Model from "./vendor/kicad-ck-pts636sx25.glb"
+
 // CAD metadata from tsci import. Rotations align packages and cable exits with
 // the land patterns in parts.tsx. The part numbers identify the model assets.
 function importedModel(part: string, uuid: string, z = 0, rotationOffset = 0) {
@@ -39,4 +41,10 @@ export const models = {
   murata15pF: importedModel("C76950", "32fe2cf9314f444ca2785a33c2db7189", -0.25),
   yageo1k0402: importedModel("C106235", "026a4a15ab5c4a92ac0e421d6d013717"),
   yageo27r0402: importedModel("C138021", "026a4a15ab5c4a92ac0e421d6d013717"),
+  pts636: {
+    glbUrl: pts636Model,
+    modelBoardNormalDirection: "y+" as const,
+    modelUnitToMmScale: 1000,
+    modelOriginPosition: { x: 0, y: 0, z: 0 },
+  },
 }

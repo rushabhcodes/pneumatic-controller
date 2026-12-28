@@ -46,7 +46,7 @@ const crystal = paired(3.2, 2.5, 0.8, [
 ], models.crystal)
 const button = paired(6, 3.5, 2.5, [
   [1,-3.875,0,1.25,1],[2,3.875,0,1.25,1],
-])
+], models.pts636)
 
 function ceramic(ref: string, spec: "100 nF" | "1 µF" | "15 pF", x: number, y: number,
   net: string, rotation = 0) {

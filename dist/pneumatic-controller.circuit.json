@@ -69845,6 +69845,58 @@
     "type": "cad_component",
     "cad_component_id": "cad_component_39",
     "position": {
+      "x": -24.5,
+      "y": 18.4,
+      "z": 0.8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "pcb_component_id": "pcb_component_42",
+    "source_component_id": "source_component_42",
+    "model_glb_url": "../pcb/vendor/kicad-ck-pts636sx25.glb",
+    "model_unit_to_mm_scale_factor": 1000,
+    "model_board_normal_direction": "y+",
+    "model_origin_alignment": "center_of_component_on_board_surface",
+    "anchor_alignment": "center_of_component_on_board_surface",
+    "model_origin_position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  },
+  {
+    "type": "cad_component",
+    "cad_component_id": "cad_component_40",
+    "position": {
+      "x": -14.6,
+      "y": 18.4,
+      "z": 0.8
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "pcb_component_id": "pcb_component_43",
+    "source_component_id": "source_component_43",
+    "model_glb_url": "../pcb/vendor/kicad-ck-pts636sx25.glb",
+    "model_unit_to_mm_scale_factor": 1000,
+    "model_board_normal_direction": "y+",
+    "model_origin_alignment": "center_of_component_on_board_surface",
+    "anchor_alignment": "center_of_component_on_board_surface",
+    "model_origin_position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  },
+  {
+    "type": "cad_component",
+    "cad_component_id": "cad_component_41",
+    "position": {
       "x": 24.5,
       "y": -16,
       "z": 0.8
@@ -69868,7 +69920,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_40",
+    "cad_component_id": "cad_component_42",
     "position": {
       "x": 23.4,
       "y": -10.1,
@@ -69893,7 +69945,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_41",
+    "cad_component_id": "cad_component_43",
     "position": {
       "x": 19.7,
       "y": -20.3,
@@ -69918,7 +69970,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_42",
+    "cad_component_id": "cad_component_44",
     "position": {
       "x": 16.4,
       "y": -20.1,
@@ -69943,7 +69995,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_43",
+    "cad_component_id": "cad_component_45",
     "position": {
       "x": 11,
       "y": -13.6,
@@ -69968,7 +70020,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_44",
+    "cad_component_id": "cad_component_46",
     "position": {
       "x": 16.9,
       "y": -12,
@@ -69993,7 +70045,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_45",
+    "cad_component_id": "cad_component_47",
     "position": {
       "x": 16,
       "y": -9.8,
@@ -70018,7 +70070,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_46",
+    "cad_component_id": "cad_component_48",
     "position": {
       "x": 16,
       "y": -7.5,
@@ -70043,7 +70095,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_47",
+    "cad_component_id": "cad_component_49",
     "position": {
       "x": 12.8,
       "y": -8.4,
@@ -70068,7 +70120,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_48",
+    "cad_component_id": "cad_component_50",
     "position": {
       "x": 5.7,
       "y": -11.6,
@@ -70093,7 +70145,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_49",
+    "cad_component_id": "cad_component_51",
     "position": {
       "x": 5.7,
       "y": -13.6,
@@ -70118,7 +70170,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_50",
+    "cad_component_id": "cad_component_52",
     "position": {
       "x": 6.7,
       "y": -18.65,
@@ -70143,7 +70195,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_51",
+    "cad_component_id": "cad_component_53",
     "position": {
       "x": 11.95,
       "y": -23.25,
@@ -70168,7 +70220,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_52",
+    "cad_component_id": "cad_component_54",
     "position": {
       "x": 0.3,
       "y": -13.1,
@@ -70193,7 +70245,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_53",
+    "cad_component_id": "cad_component_55",
     "position": {
       "x": -4.7,
       "y": -13.3,
@@ -70218,7 +70270,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_54",
+    "cad_component_id": "cad_component_56",
     "position": {
       "x": 3.5,
       "y": -16,
@@ -70243,7 +70295,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_55",
+    "cad_component_id": "cad_component_57",
     "position": {
       "x": 0.2,
       "y": -17.3,
@@ -70268,7 +70320,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_56",
+    "cad_component_id": "cad_component_58",
     "position": {
       "x": 0.1,
       "y": -20,
@@ -70293,7 +70345,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_57",
+    "cad_component_id": "cad_component_59",
     "position": {
       "x": 3.5,
       "y": -18.7,
@@ -70318,7 +70370,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_58",
+    "cad_component_id": "cad_component_60",
     "position": {
       "x": 0.2,
       "y": -10.5,
@@ -70343,7 +70395,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_59",
+    "cad_component_id": "cad_component_61",
     "position": {
       "x": 3.9,
       "y": -21.8,
@@ -70368,7 +70420,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_60",
+    "cad_component_id": "cad_component_62",
     "position": {
       "x": -3.8,
       "y": -16.6,
@@ -70393,7 +70445,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_61",
+    "cad_component_id": "cad_component_63",
     "position": {
       "x": -7.2,
       "y": -16.4,
@@ -70418,7 +70470,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_62",
+    "cad_component_id": "cad_component_64",
     "position": {
       "x": -1.8,
       "y": -8.9,
@@ -70443,7 +70495,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_63",
+    "cad_component_id": "cad_component_65",
     "position": {
       "x": 2.9,
       "y": -10.3,
@@ -70468,7 +70520,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_64",
+    "cad_component_id": "cad_component_66",
     "position": {
       "x": -3.1,
       "y": -10.9,
@@ -70493,7 +70545,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_65",
+    "cad_component_id": "cad_component_67",
     "position": {
       "x": -11,
       "y": 7.5,
@@ -70518,7 +70570,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_66",
+    "cad_component_id": "cad_component_68",
     "position": {
       "x": -4.5,
       "y": 11.9,
@@ -70543,7 +70595,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_67",
+    "cad_component_id": "cad_component_69",
     "position": {
       "x": -9,
       "y": 3.6,
@@ -70568,7 +70620,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_68",
+    "cad_component_id": "cad_component_70",
     "position": {
       "x": -10.9,
       "y": 10.5,
@@ -70593,7 +70645,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_69",
+    "cad_component_id": "cad_component_71",
     "position": {
       "x": -9,
       "y": -3.7,
@@ -70618,7 +70670,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_70",
+    "cad_component_id": "cad_component_72",
     "position": {
       "x": -11.9,
       "y": -3.2,
@@ -70643,7 +70695,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_71",
+    "cad_component_id": "cad_component_73",
     "position": {
       "x": -11.3,
       "y": 0.3,
@@ -70668,7 +70720,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_72",
+    "cad_component_id": "cad_component_74",
     "position": {
       "x": -11.2,
       "y": 2.08,
@@ -70693,7 +70745,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_73",
+    "cad_component_id": "cad_component_75",
     "position": {
       "x": -6.6,
       "y": -1.2,
@@ -70718,7 +70770,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_74",
+    "cad_component_id": "cad_component_76",
     "position": {
       "x": 1.8,
       "y": 4.8,
@@ -70743,7 +70795,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_75",
+    "cad_component_id": "cad_component_77",
     "position": {
       "x": 5.4,
       "y": 8.5,
@@ -70768,7 +70820,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_76",
+    "cad_component_id": "cad_component_78",
     "position": {
       "x": 1.8,
       "y": -3.1,
@@ -70793,7 +70845,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_77",
+    "cad_component_id": "cad_component_79",
     "position": {
       "x": 6.45,
       "y": 0.45,
@@ -70818,7 +70870,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_78",
+    "cad_component_id": "cad_component_80",
     "position": {
       "x": 10,
       "y": -3.8,
@@ -70843,7 +70895,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_79",
+    "cad_component_id": "cad_component_81",
     "position": {
       "x": 15.6,
       "y": -4.9,
@@ -70868,7 +70920,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_80",
+    "cad_component_id": "cad_component_82",
     "position": {
       "x": -3.8,
       "y": 16.5,
@@ -70893,7 +70945,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_81",
+    "cad_component_id": "cad_component_83",
     "position": {
       "x": -8.5,
       "y": 14.1,
@@ -70918,7 +70970,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_82",
+    "cad_component_id": "cad_component_84",
     "position": {
       "x": 0.8,
       "y": 15.1,
@@ -70943,7 +70995,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_83",
+    "cad_component_id": "cad_component_85",
     "position": {
       "x": 3.8,
       "y": 16.7,
@@ -70968,7 +71020,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_84",
+    "cad_component_id": "cad_component_86",
     "position": {
       "x": 1.8,
       "y": 12.6,
@@ -70993,7 +71045,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_85",
+    "cad_component_id": "cad_component_87",
     "position": {
       "x": 24.5,
       "y": 15.5,
@@ -71018,7 +71070,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_86",
+    "cad_component_id": "cad_component_88",
     "position": {
       "x": 24.5,
       "y": 0,
@@ -71043,7 +71095,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_87",
+    "cad_component_id": "cad_component_89",
     "position": {
       "x": 19,
       "y": 15,
@@ -71068,7 +71120,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_88",
+    "cad_component_id": "cad_component_90",
     "position": {
       "x": 19,
       "y": 1.9,
@@ -71093,7 +71145,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_89",
+    "cad_component_id": "cad_component_91",
     "position": {
       "x": 15.5,
       "y": 10.3,
@@ -71118,7 +71170,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_90",
+    "cad_component_id": "cad_component_92",
     "position": {
       "x": 16.3,
       "y": -2.8,
@@ -71143,7 +71195,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_91",
+    "cad_component_id": "cad_component_93",
     "position": {
       "x": 11.5,
       "y": 17.2,
@@ -71168,7 +71220,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_92",
+    "cad_component_id": "cad_component_94",
     "position": {
       "x": 15.1,
       "y": 4.5,
@@ -71193,7 +71245,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_93",
+    "cad_component_id": "cad_component_95",
     "position": {
       "x": 14.9,
       "y": 13.2,
@@ -71218,7 +71270,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_94",
+    "cad_component_id": "cad_component_96",
     "position": {
       "x": 12.9,
       "y": 13.2,
@@ -71243,7 +71295,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_95",
+    "cad_component_id": "cad_component_97",
     "position": {
       "x": 14.9,
       "y": 0.7,
@@ -71268,7 +71320,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_96",
+    "cad_component_id": "cad_component_98",
     "position": {
       "x": 12.9,
       "y": 0.7,
@@ -71293,7 +71345,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_97",
+    "cad_component_id": "cad_component_99",
     "position": {
       "x": 22.1,
       "y": 10.1,
@@ -71318,7 +71370,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_98",
+    "cad_component_id": "cad_component_100",
     "position": {
       "x": 20.4,
       "y": -3.35,
@@ -71343,7 +71395,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_99",
+    "cad_component_id": "cad_component_101",
     "position": {
       "x": 18.8,
       "y": 21.5,
@@ -71368,7 +71420,7 @@
   },
   {
     "type": "cad_component",
-    "cad_component_id": "cad_component_100",
+    "cad_component_id": "cad_component_102",
     "position": {
       "x": 25.3,
       "y": 6.3,
