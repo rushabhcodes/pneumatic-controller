@@ -116,67 +116,8 @@ const placementStudies = [
   note(107,109,"Independent USB, coil and pressure access."),
 ].join("\n")
 
-// Binary glTF containing original clearance envelopes. Units are metres.
-const vertices:number[] = [], triangles:number[] = []
-const groups:{start:number;count:number;name:string;rgb:number[]}[] = []
-function box(name:string, x:number, y:number, z:number, w:number, h:number, d:number, rot:number, rgb:number[]) {
-  const start = triangles.length
-  const origin = vertices.length / 3
-  const angle = rot * Math.PI / 180
-  for (const [dx,dy,dz] of [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]) {
-    const xx=dx*w/2, yy=dy*h/2
-    vertices.push((x+xx*Math.cos(angle)-yy*Math.sin(angle))/1000, (z+dz*d/2)/1000, -(y+xx*Math.sin(angle)+yy*Math.cos(angle))/1000)
-  }
-  const faces = [0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7]
-  triangles.push(...faces.map(i => origin+i))
-  groups.push({start,count:faces.length,name,rgb})
-}
-box("68 × 52 × 1.6 PCB clearance envelope",0,0,-0.8,68,52,1.6,0,[0.08,0.29,0.23,1])
-for (const part of parts) {
-  const angle = (part.rotation ?? 0) * Math.PI / 180
-  const bodyY = part.land.bodyY ?? 0
-  const color = part.manual ? [0.88,0.88,0.81,1] : [0.13,0.15,0.18,1]
-  box(`${part.ref} ${part.value}`,part.x-bodyY*Math.sin(angle),part.y+bodyY*Math.cos(angle),
-    part.land.z/2,part.land.width,part.land.height,part.land.z,part.rotation ?? 0,color)
-}
-for (let i=0;i<mountHoles.length;i++) {
-  const [x,y] = mountHoles[i]
-  box(`Standoff ${i+1} keepout`,x,y,-4.6,5.8,5.8,6,0,[0.65,0.65,0.66,1])
-}
-box("Board USB-C plug keepout",-40,1.5,2.65,12,9,5,0,[0.53,0.55,0.59,1])
-const v = Buffer.from(Float32Array.from(vertices).buffer)
-const t = Buffer.from(Uint16Array.from(triangles).buffer)
-const gltf = {
-  asset:{version:"2.0",generator:"Pneumatic Controller envelope exporter"},
-  scene:0,scenes:[{nodes:groups.map((_,i)=>i)}],
-  nodes:groups.map((g,i)=>({name:g.name,mesh:i})),
-  meshes:groups.map((_,i)=>({primitives:[{attributes:{POSITION:0},indices:i+1,material:i}]})),
-  materials:groups.map(g=>({pbrMetallicRoughness:{baseColorFactor:g.rgb,metallicFactor:0,roughnessFactor:0.75}})),
-  buffers:[{byteLength:v.length+t.length}],
-  bufferViews:[{buffer:0,byteOffset:0,byteLength:v.length,target:34962},{buffer:0,byteOffset:v.length,byteLength:t.length,target:34963}],
-  accessors:[
-    {bufferView:0,componentType:5126,count:vertices.length/3,type:"VEC3",
-      min:[0,1,2].map(n=>Math.min(...vertices.filter((_,i)=>i%3===n))),
-      max:[0,1,2].map(n=>Math.max(...vertices.filter((_,i)=>i%3===n)))},
-    ...groups.map(g=>({bufferView:1,byteOffset:g.start*2,componentType:5123,count:g.count,type:"SCALAR"}))
-  ],
-}
-const raw = Buffer.from(JSON.stringify(gltf))
-const json = Buffer.concat([raw,Buffer.alloc((4-raw.length%4)%4,0x20)])
-const bin = Buffer.concat([v,t,Buffer.alloc((4-t.length%4)%4)])
-const glb = Buffer.alloc(12+8+json.length+8+bin.length)
-glb.write("glTF",0)
-glb.writeUInt32LE(2,4)
-glb.writeUInt32LE(glb.length,8)
-glb.writeUInt32LE(json.length,12)
-glb.write("JSON",16)
-json.copy(glb,20)
-glb.writeUInt32LE(bin.length,20+json.length)
-glb.writeUInt32LE(0x004e4942,24+json.length)
-bin.copy(glb,28+json.length)
 await Promise.all([
   writeFile("dist/fit-template.svg",svg(190,137,pcb)),
   writeFile("dist/station-section.svg",svg(190,123,section)),
   writeFile("dist/placement-studies.svg",svg(190,118,placementStudies)),
-  writeFile("dist/assembly-envelope.glb",glb),
 ])

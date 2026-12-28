@@ -46,16 +46,16 @@ const crystal = paired(3.2, 2.5, 0.8, [
 ], models.crystal)
 const button = paired(6, 3.5, 2.5, [
   [1,-3.875,0,1.25,1],[2,3.875,0,1.25,1],
-], models.button)
+])
 
 function ceramic(ref: string, spec: "100 nF" | "1 µF" | "15 pF", x: number, y: number,
   net: string, rotation = 0) {
-  const mpn = {
-    "100 nF":"GRM155R71C104KA88D",
-    "1 µF":"GRM155R61A105KE15D",
-    "15 pF":"GRM1555C1H150JA01D",
-  }[spec]
-  return passive(ref, mpn, spec, passive0402, x, y, net, "GND", rotation)
+  const [mpn, model] = ({
+    "100 nF":["GRM155R71C104KA88D", models.murata100nF],
+    "1 µF":["GRM155R61A105KE15D", models.murata1uF],
+    "15 pF":["GRM1555C1H150JA01D", models.murata15pF],
+  } as const)[spec]
+  return passive(ref, mpn, spec, { ...passive0402, model }, x, y, net, "GND", rotation)
 }
 
 export const mcuSupport: Part[] = [
@@ -65,7 +65,7 @@ export const mcuSupport: Part[] = [
       5:["DI_IO0","FLASH_D0"],6:["CLK","FLASH_CLK"],7:["HOLD_IO3","FLASH_D3"],8:["VCC","LOGIC_3V3"]}},
   {ref:"Y1", mpn:"ABM8-272-T3", value:"12 MHz, 10 pF crystal", land:crystal,x:-14.65,y:-0.5,
     pins:{1:["XIN","XTAL_IN"],2:["CASE2","GND"],3:["XOUT","XTAL_OUT"],4:["CASE4","GND"]}},
-  passive("R33","RC0402FR-071KL","1 kΩ crystal drive",passive0402,-14.8,2.25,"XTAL_DRIVE","XTAL_OUT"),
+  passive("R33","RC0402FR-071KL","1 kΩ crystal drive",{...passive0402,model:models.yageo1k0402},-14.8,2.25,"XTAL_DRIVE","XTAL_OUT"),
   ceramic("C31","100 nF",-18.7,-6.7,"LOGIC_3V3",90),
   ceramic("C15","15 pF",-14.9,-3.3,"XTAL_IN",90),
   ceramic("C16","15 pF",-13.1,2.35,"XTAL_OUT",90),

@@ -1,3 +1,4 @@
 {
-  "$schema": "https://cdn.jsdelivr.net/npm/@tscircuit/cli/types/tscircuit.config.schema.json"
+  "$schema": "https://cdn.jsdelivr.net/npm/@tscircuit/cli/types/tscircuit.config.schema.json",
+  "buildCommand": "bun run tsci build --glbs --3d-png --site --transpile --disable-parts-engine"
 }

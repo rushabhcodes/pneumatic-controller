@@ -1,27 +1,9 @@
-# Station assembly
+# Controller enclosure and station
 
-The station model places the populated P0.2 controller in a removable dry-side tray. The overspray shield separates the electronics and valves from the downward-facing spray head, vented reservoir and drip tray. The water-test card sits at the nominal 50 mm nozzle standoff.
+The tsCircuit assembly places the routed 68 × 52 mm RP2040 PCB inside the Hammond 1554FGY enclosure. The lid sits beside the base so the controller is visible in the default 3D view. Hammond specifies an external size of 119 × 89 × 61 mm. The base, lid, gasket and hardware come from the supplier's STEP assembly, converted to glTF for viewing. [Hammond 1554FGY and 3D CAD](https://www.hammfg.com/part/1554FGY)
 
-| In the model | Shows |
-| --- | --- |
-| Blue tubing | AIR regulator → 2/2 normally closed valve → downstream pressure switch tee → head atomizing port |
-| Orange tubing | PILOT regulator → AirTAC 3/2 valve → head activation port |
-| Dark pneumatic tubing | Shared supply isolation and the PILOT exhaust toward the outside of the enclosure |
-| Electrical harness | USB-C to host, J1 to the external 12 V supply, J2 to AIR, J3 to PILOT and J4 to the pressure switch |
-| Mounts and guards | M3 PCB standoffs, pilot adapter, cover and connector access, shield, support frame and test card |
+The enclosure is a fit-study candidate. Its factory bosses require a mounting adapter for this PCB's 60 × 44.5 mm hole pitch. Confirm cable glands, connector clearance and service access before ordering or modifying the case. [Printable fit template](../dist/fit-template.svg)
 
-Open the native tsCircuit project at [assembly/station.circuit.tsx](../assembly/station.circuit.tsx). Its **Remove controller lid** explosion stage lifts the cover while the board and harness stay in place. Collision checking for the reference meshes is incomplete.
+The station section shows the planned AIR and PILOT valves, regulators, pressure switch, spray head, cup, shield and tubing. Those parts need matching supplier CAD files before they can be included in the 3D assembly. [Station section](../dist/station-section.svg) · [Pneumatic design review](design.md)
 
-```bash
-bun run tsci dev assembly/station.circuit.tsx
-bun run tsci build assembly/station.circuit.tsx --glbs
-blender -b --python-exit-code 1 --python scripts/render-station.py -- dist/assembly/station/3d.glb dist/station-overview.png
-```
-
-Edit [the Blender model script](../scripts/model-station.py) to adjust the station geometry and regenerate the individual meshes. The project uses the same PCB source for the board view and the station assembly.
-
-```bash
-blender -b --python-exit-code 1 --python scripts/model-station.py
-```
-
-The PCB uses its routed geometry and exposes the bare RP2040, flash and crystal when the lid is lifted. The pilot valve envelope uses the flying-lead family drawing, including the 23 × 32 mm footprint, 63.5 mm height and 15 mm mounting pitch. The head, cup, AIR valve candidate, regulators, pressure switch, power supply and enclosure are visual reference models. Confirm the exact hardware, port locations, fitting lengths, hose bends and clearances before using this layout for fabrication. [Design review](design.md) · [AirTAC 3V1 family drawing](https://us-en.airtac.com/upload/3V1-Series-Solenoid-Valve-202212151003216756.PDF) · [Paasche A-AUAR-0](https://paascheairbrush.com/products/a-auar-0) · [Paasche 27SC](https://paascheairbrush.com/products/27sc)
+Open the **3D** tab on tsCircuit and choose **assembly/station/circuit.json** in the build selector for the enclosure view. Choose **index/circuit.json** for the board by itself. The GitHub integration runs the build and exports both models. [Published tsCircuit package](https://tscircuit.com/rushabhcodes/pneumatic-controller?preview_file=dist%2Fassembly%2Fstation%2Fcircuit.json#3d)

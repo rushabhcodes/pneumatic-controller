@@ -1,7 +1,3 @@
-import watchdogUrl from "./models/wson-8.glb"
-import usb4110Url from "./models/usb4110.glb"
-import switchUrl from "./models/pts636-switch.glb"
-
 // CAD metadata from tsci import. Rotations align packages and cable exits with
 // the land patterns in parts.tsx. The part numbers identify the model assets.
 function importedModel(part: string, uuid: string, z = 0, rotationOffset = 0) {
@@ -11,15 +7,6 @@ function importedModel(part: string, uuid: string, z = 0, rotationOffset = 0) {
     stepUrl: `${asset}${part}.step?uuid=${uuid}`,
     modelOriginPosition: { x: 0, y: 0, z },
     rotationOffset,
-  }
-}
-
-function localModel(glbUrl: string) {
-  return {
-    glbUrl,
-    modelBoardNormalDirection: "y+" as const,
-    modelUnitToMmScale: 1000,
-    modelOriginPosition: { x: 0, y: 0, z: 0 },
   }
 }
 
@@ -41,12 +28,15 @@ export const models = {
     ...importedModel("C157931", "62676bb5af5f42e6aed373b0523397e0", 0, 180),
     modelOriginPosition: { x: 0, y: 3.465, z: 0 },
   },
-  watchdog: localModel(watchdogUrl),
   rp2040: importedModel("C2040", "76b360a9d4c54384a4e47d7e5af156df", -0.02),
   flash: importedModel("C131025", "4652e19b90fa4dbb8662aa4cba61a532", -0.069425, -90),
   ldo: importedModel("C51118", "6d166d1d6c064b99aa79465714e989c1", -0.15, -90),
   crystal: importedModel("C20625731", "02485e56ba8d4732a26526d2983fc729"),
-  usbC: localModel(usb4110Url),
-  button: localModel(switchUrl),
-  smallPassive: "0402",
+  usbDataEsd: importedModel("C7519", "229b69761e2c45dba6a83d8866dec72d", -0.048939),
+  usbPowerEsd: importedModel("C19224", "5284e5723bda45e1a33dc55b8531c926"),
+  murata100nF: importedModel("C71629", "32fe2cf9314f444ca2785a33c2db7189", -0.25),
+  murata1uF: importedModel("C76999", "32fe2cf9314f444ca2785a33c2db7189", -0.25),
+  murata15pF: importedModel("C76950", "32fe2cf9314f444ca2785a33c2db7189", -0.25),
+  yageo1k0402: importedModel("C106235", "026a4a15ab5c4a92ac0e421d6d013717"),
+  yageo27r0402: importedModel("C138021", "026a4a15ab5c4a92ac0e421d6d013717"),
 }

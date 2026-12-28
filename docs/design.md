@@ -66,4 +66,4 @@ Check the revised board against the [CAM verification report](../dist/verificati
 
 The electrical firmware tests run against a fake monotonic clock, including re-arming after a completed cycle while the hardware latch remains set. The combinational gate test derives the logic from the source pin assignments. The RP2040 image is compiled for the native USB board.
 
-The station assembly uses the populated board and spatial reference models for external hardware. Pneumatics, fit checks with vendor parts, supplier procurement, bench behavior, rail transients, assembler rotation and water performance are pending. [Verification JSON](../dist/verification.json) · [Bench plan](bench.md) · [Cost](cost.md)
+The enclosure fit study uses the populated board and Hammond's 1554FGY CAD. Matching supplier models for the external pneumatic hardware are pending. Pneumatics, fit checks with vendor parts, supplier procurement, bench behavior, rail transients, assembler rotation and water performance are pending. [Verification JSON](../dist/verification.json) · [Bench plan](bench.md) · [Cost](cost.md)

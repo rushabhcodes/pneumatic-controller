@@ -27,11 +27,11 @@ The build command renders the PCB, schematic and circuit JSON. tsCircuit replays
 | [index.circuit.tsx](index.circuit.tsx) and [pcb/](pcb/) | Board, placement and modular USB/MCU, 12 V protection, interlock and driver source |
 | [Firmware](firmware/README.md) | Native USB CDC protocol, RP2040 build and first-flash commands |
 | [Design review](docs/design.md) | Pneumatic decisions, electrical budget, pinout, hardware truth table and release blockers |
-| [Station assembly](docs/assembly.md) | Full 3D layout for the board, pneumatic hardware, spray head, enclosure and plumbing |
+| [Station assembly](docs/assembly.md) | RP2040 PCB in the imported Hammond enclosure and the planned pneumatic layout |
 | [Bench plan](docs/bench.md) | Staged acceptance procedures and pending measurements |
 | [Cost estimate](docs/cost.md) | P0.1 baseline and station hardware allowances |
 | [dist/](dist/) | Generated artifacts for this revision, including firmware UF2 and CAM verification |
 
 The CAM directory is for prototype review. The native tsCircuit schematic has sheets for [USB and logic power](dist/schematic-1.svg), [RP2040 pinout](dist/schematic-2.svg), [RP2040 support](dist/schematic-3.svg), [valve power](dist/schematic-4.svg), [interlocks](dist/schematic-5.svg) and [valve drivers](dist/schematic-6.svg).
 
-Run `bun run tsci dev assembly/station.circuit.tsx` to open the full station. The routed board includes the [imported RP2040 package model and component models](pcb/models.ts). The USB-C receptacle, buttons and watchdog use local reference meshes. The [published tsCircuit package](https://tscircuit.com/rushabhcodes/pneumatic-controller) contains the earlier P0.1 revision. The [clearance GLB](dist/assembly-envelope.glb) and printable [1:1 fit template](dist/fit-template.svg) are for early bracket, access and standoff checks. Verify mechanical fit with the actual parts.
+The board uses [CAD from tsci import](pcb/models.ts). The USB-C receptacle, BOOT and RESET switches, and watchdog have PCB footprints while matching 3D assets are pending. The station view includes the populated PCB and the open Hammond enclosure. The GitHub integration builds both views in the tsCircuit cloud. [Published board](https://tscircuit.com/rushabhcodes/pneumatic-controller?preview_file=dist%2Findex%2Fcircuit.json#3d) · [Controller and enclosure](https://tscircuit.com/rushabhcodes/pneumatic-controller?preview_file=dist%2Fassembly%2Fstation%2Fcircuit.json#3d)

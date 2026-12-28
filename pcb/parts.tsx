@@ -38,10 +38,10 @@ export const sma = paired(4.5, 2.6, 2.3, [[1,-2.12,0,1.7,1.7],[2,2.12,0,1.7,1.7]
 export const smb = paired(4.65, 3.65, 2.3, [[1,-2.32,0,2.15,2.4],[2,2.32,0,2.15,2.4]], models.smb)
 export const fuse = paired(6.1, 2.5, 2.6, [[1,-2.8,0,2.3,2.7],[2,2.8,0,2.3,2.7]], models.fuse)
 export const testpoint = paired(1.15, 1.15, 0.05, [[1,0,0,1.15,1.15]])
-export const passive0402 = paired(1, 0.5, 0.55, [[1,-0.46,0,0.53,0.58],[2,0.46,0,0.53,0.58]], models.smallPassive)
+export const passive0402 = paired(1, 0.5, 0.55, [[1,-0.46,0,0.53,0.58],[2,0.46,0,0.53,0.58]])
 
 export function gullwing(count: number, pitch: number, span: number, length: number, width: number,
-  bodyWidth: number, bodyHeight: number, height: number, model: Model, ep?: [number, number]): Land {
+  bodyWidth: number, bodyHeight: number, height: number, model?: Model, ep?: [number, number]): Land {
   const half = count / 2
   const pads: Pad[] = []
   for (let i = 0; i < half; i++) {
@@ -56,7 +56,7 @@ export const dcu8 = gullwing(8, 0.5, 2.7, 0.8, 0.29, 2, 2.3, 0.9, models.dcu8)
 export const tssop14 = gullwing(14, 0.65, 5.8, 1.5, 0.42, 4.4, 5, 1.2, models.tssop14)
 export const hssop14 = gullwing(14, 0.65, 5.8, 1.5, 0.45, 4.4, 5, 1.2, models.hssop14, [2.6,2.59])
 export const hssop16 = gullwing(16, 0.65, 5.8, 1.5, 0.45, 4.4, 5, 1.2, models.hssop16, [3.3,3.3])
-export const watchdogLand = gullwing(8, 0.65, 2.8, 0.6, 0.31, 3, 3, 1, models.watchdog, [1.5,1.75])
+export const watchdogLand = gullwing(8, 0.65, 2.8, 0.6, 0.31, 3, 3, 1, undefined, [1.5,1.75])
 // JST XH horizontal header, with the local +Y axis pointing toward cable entry.
 export const terminal: Land = { ...paired(7.4, 11.5, 5.75, [[1,-1.25,0,1.7,1.7,1],
   [2,1.25,0,1.7,1.7,1]], models.terminal), bodyY:3.45 }
