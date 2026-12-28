@@ -27,11 +27,11 @@ The build command renders the PCB, schematic and circuit JSON. tsCircuit replays
 | [index.circuit.tsx](index.circuit.tsx) and [pcb/](pcb/) | Board, placement and modular USB/MCU, 12 V protection, interlock and driver source |
 | [Firmware](firmware/README.md) | Native USB CDC protocol, RP2040 build and first-flash commands |
 | [Design review](docs/design.md) | Pneumatic decisions, electrical budget, pinout, hardware truth table and release blockers |
-| [Station assembly](docs/assembly.md) | RP2040 PCB, Hammond enclosure and both Clippard regulators in 3D |
+| [Station assembly](docs/assembly.md) | Framed spray bay, clear-lid RP2040 controller and dry-side pneumatics in 3D |
 | [Bench plan](docs/bench.md) | Staged acceptance procedures and pending measurements |
 | [Cost estimate](docs/cost.md) | P0.1 baseline and station hardware allowances |
 | [dist/](dist/) | Generated artifacts for this revision, including firmware UF2 and CAM verification |
 
 The CAM directory is for prototype review. The native tsCircuit schematic has sheets for [USB and logic power](dist/schematic-1.svg), [RP2040 pinout](dist/schematic-2.svg), [RP2040 support](dist/schematic-3.svg), [valve power](dist/schematic-4.svg), [interlocks](dist/schematic-5.svg) and [valve drivers](dist/schematic-6.svg).
 
-The board uses [CAD from tsci import](pcb/models.ts) and KiCad’s matching C&K PTS636 switch model for BOOT and RESET. The USB-C receptacle and watchdog have PCB footprints while matching 3D assets are pending. The station view includes the populated PCB, open Hammond enclosure and supplier CAD for two Clippard MAR-1-6 regulator candidates. The GitHub integration builds both views in the tsCircuit cloud. [Published board](https://tscircuit.com/rushabhcodes/pneumatic-controller?preview_file=dist%2Findex%2Fcircuit.json#3d) · [Station 3D view](https://tscircuit.com/rushabhcodes/pneumatic-controller?preview_file=dist%2Fassembly%2Fstation%2Fcircuit.json#3d)
+The board uses [CAD from tsci import](pcb/models.ts) and KiCad’s matching C&K PTS636 switch model for BOOT and RESET. The USB-C receptacle and watchdog have PCB footprints while matching 3D assets are pending. The station shows the populated board through a clear Hammond lid, along with the shield, catch tray and two supplier-modeled Clippard regulators. Labeled mounts identify the spray head and valves while their supplier CAD is pending. The GitHub integration builds both views in tsCircuit Cloud. [Published board](https://tscircuit.com/rushabhcodes/pneumatic-controller?preview_file=dist%2Findex%2Fcircuit.json#3d) · [Station 3D view](https://tscircuit.com/rushabhcodes/pneumatic-controller?preview_file=dist%2Fassembly%2Fstation%2Fcircuit.json#3d)
