@@ -1,0 +1,51 @@
+{
+  "supply": {
+    "nominal": 12,
+    "tolerance": 0.03,
+    "ampRating": 3,
+    "roundTripCableOhms": 0.15
+  },
+  "idle12VA": 0.005,
+  "limitingColdResistanceOhms": 19.015384615384615,
+  "perChannelDesignCapA": 0.65,
+  "estimatedMinimumDriverLimitA": 0.8138613861386139,
+  "conservativeEfuseLimitA": 2,
+  "driverLimitMargin": 0.2520944402132521,
+  "efuseLimitMargin": 0.5325670498084292,
+  "loadedCoilTerminalVProvisional": 11.0362,
+  "efuse12VInputRampMs": 0.9600000000000001,
+  "efuseOutputCapCurrentA": 0.275,
+  "nominalLoadCases": [
+    {
+      "coils": "AIR 2.5 W only",
+      "nominalA": 0.20833333333333334,
+      "coldHighLineA": 0.25876484255038623
+    },
+    {
+      "coils": "AIR 2.5 W + PILOT 2.5 W",
+      "nominalA": 0.4166666666666667,
+      "coldHighLineA": 0.5175296851007725
+    },
+    {
+      "coils": "AIR 6.5 W + PILOT 2.5 W",
+      "nominalA": 0.75,
+      "coldHighLineA": 0.9315534331813905
+    },
+    {
+      "coils": "AIR 6.5 W + PILOT 6.5 W",
+      "nominalA": 1.0833333333333333,
+      "coldHighLineA": 1.3455771812620085
+    }
+  ],
+  "railMonitorNominalV": {
+    "rawUvRelease": 11.08,
+    "valveRailUvRelease": 11.08,
+    "uvDropoutTypical": 10.92765,
+    "rawOverVoltageTrip": 13.36,
+    "efuseUvRelease": 11.0075,
+    "efuseOvervoltageTrip": 13.684999999999999,
+    "module5VThreshold": 4.175549999999999
+  },
+  "capacitorStoredEnergyJAtHighLine": 0.0016804656,
+  "coilEnergyJForExample100mH": 0.021125000000000005
+}

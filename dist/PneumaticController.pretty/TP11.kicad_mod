@@ -1,0 +1,63 @@
+(footprint "TP11"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "TP11"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "3e9fee38-32d2-48cb-a570-bb238c1c5fd4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PILOT_EN"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "18d6e905-7e6e-48c4-95e9-ea680a70c460")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a1df30cc-c2ee-42a4-8150-5c5b569aa57a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6f53706c-533c-460f-865e-e3309ef74464")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(pad "1" smd rect
+		(at 0 0)
+		(size 1.15 1.15)
+		(layers "F.Cu" "F.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "b153b9e6-1ec0-4628-9969-76e5ae0b2e8d")
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190mm" height="123mm" viewBox="0 0 190 123">
+  <defs><marker id="head" markerWidth="3" markerHeight="3" refX="2.7" refY="1.5" orient="auto-start-reverse"><path d="M0,0 L3,1.5 L0,3Z" class="arrow"/></marker></defs>
+  <style>path,rect,circle{stroke:#142632;stroke-width:.22;fill:none}
+  text{font-family:DejaVu Sans,sans-serif;font-size:2.6px;fill:#142632}.title{font-weight:bold;font-size:3.5px}
+  .dimension{marker-start:url(#head);marker-end:url(#head)}.arrow{fill:#142632;stroke:none}
+  .sheet{fill:#fff;stroke:none}.port{fill:#d7ecef}.cover{stroke-dasharray:1.3 1;stroke:#728596}.water{fill:#acdae2}
+  .air{stroke:#257797;stroke-width:.55}.pilot{stroke:#5b397d;stroke-width:.55}
+  </style><rect class="sheet" width="190" height="123"/><text x="9" y="10" class="title">Downward water-test station section</text>
+<text x="9" y="15">Schematic arrangement. Fitting, shield and standoff dimensions require a physical fit check.</text>
+<rect x="18" y="22" width="63" height="53" class="cover"/>
+<text x="20" y="28">DRY SIDE</text>
+<rect x="24" y="33" width="47" height="17" class="port"/>
+<text x="28" y="41">Removable controller</text>
+<text x="28" y="46">4 standoffs + service cover</text>
+<rect x="25" y="58" width="16" height="11" class="port"/>
+<text x="26" y="65">AIR NC</text>
+<rect x="52" y="58" width="17" height="11" class="port"/>
+<text x="53" y="65">PILOT NC</text>
+<text x="7" y="56">Filter/regulator</text>
+<path d="M10,63 H25 M41,63 H45 V85 H104 V67 H111 M104,67 H100" class="air"/>
+<path d="M10,72 H59 V69 M69,63 H77 V77 H105 V72 H111" class="pilot"/>
+<text x="18" y="78">Separate pilot regulator</text>
+<text x="49" y="55">3/2 exhaust ↓</text>
+<path d="M64,58 V56" class="pilot"/>
+<rect x="82" y="25" width="2" height="53" class=""/>
+<text x="86" y="29">Splash shield</text>
+<rect x="113" y="32" width="15" height="18" class="water"/>
+<text x="130" y="40">Vented upright cup</text>
+<path d="M120,50 V62" class="air"/>
+<rect x="111" y="62" width="20" height="12" class="port"/>
+<text x="134" y="68">Dual-port head</text>
+<path d="M116,74 L122,81 L126,74" />
+<rect x="94" y="63" width="6" height="8" class="port"/>
+<text x="86" y="60">NO pressure switch</text>
+<path d="M122,81 L109,103 H136Z" class="cover"/>
+<text x="133" y="99">Overspray envelope</text>
+<rect x="104" y="103" width="38" height="2" class=""/>
+<text x="143" y="105">Water test card</text>
+<path d="M154,81 L154,102" class="dimension"/><text x="156" y="92">30 / 50 / 75 mm</text>
+<text x="10" y="111">Short valve lines. Place pressure sensing close to the atomizing port.</text>
+<text x="10" y="116">Provide a block/vent upstream and keep both coil connectors accessible.</text></svg>

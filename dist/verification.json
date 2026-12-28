@@ -1,0 +1,14 @@
+{
+  "revision": "P0.1",
+  "schematic_nets_with_copper_pads": 45,
+  "source_connected_pads_matching_gerber": 252,
+  "kicad_tracks_matching_gerber": 1134,
+  "routed_vias_matching_all_four_copper_layers": 116,
+  "plated_drills_matching_circuit_json": 138,
+  "mounting_drills_matching_circuit_json": 4,
+  "placement_rows_matching_kicad": 66,
+  "unrouted_connections": 0,
+  "kicad_drc_errors": 0,
+  "kicad_drc_warnings": {},
+  "tscircuit_pcb_errors": {}
+}

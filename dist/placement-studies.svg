@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190mm" height="118mm" viewBox="0 0 190 118">
+  <defs><marker id="head" markerWidth="3" markerHeight="3" refX="2.7" refY="1.5" orient="auto-start-reverse"><path d="M0,0 L3,1.5 L0,3Z" class="arrow"/></marker></defs>
+  <style>path,rect,circle{stroke:#142632;stroke-width:.22;fill:none}
+  text{font-family:DejaVu Sans,sans-serif;font-size:2.6px;fill:#142632}.title{font-weight:bold;font-size:3.5px}
+  .dimension{marker-start:url(#head);marker-end:url(#head)}.arrow{fill:#142632;stroke:none}
+  .sheet{fill:#fff;stroke:none}.port{fill:#d7ecef}.cover{stroke-dasharray:1.3 1;stroke:#728596}.water{fill:#acdae2}
+  .air{stroke:#257797;stroke-width:.55}.pilot{stroke:#5b397d;stroke-width:.55}
+  </style><rect class="sheet" width="190" height="118"/><text x="9" y="11" class="title">Placement studies</text>
+<text x="9" y="17">Board blocks and cable access. Layouts shown schematically.</text>
+<text x="9" y="30" class="title">A. Same-edge cable entry</text>
+<rect x="9" y="44" width="75" height="46" class=""/>
+<path d="M9,46 L84,46"/>
+<rect x="15" y="47" width="13" height="6" class="port"/>
+<text x="15" y="57">USB</text>
+<rect x="33" y="47" width="14" height="6" class="port"/>
+<text x="33" y="57">12 V</text>
+<rect x="52" y="47" width="15" height="6" class="port"/>
+<text x="52" y="57">AIR / PILOT</text>
+<rect x="22" y="65" width="19" height="8" class="port"/>
+<text x="23" y="70">MCU</text>
+<rect x="52" y="67" width="24" height="9" class="port"/>
+<text x="53" y="73">Drivers</text>
+<text x="13" y="85">Service access on one edge</text>
+<path d="M21,47 V37 M40,47 V37 M60,47 V37" class="air"/>
+<text x="9" y="99">Coil and USB harnesses share the service edge.</text>
+<text x="9" y="104">The power return crosses the sensing corridor.</text>
+<text x="107" y="30" class="title">B. Split-edge cable entry</text>
+<rect x="108" y="44" width="68" height="52" class=""/>
+<rect x="109" y="62" width="15" height="15" class="port"/>
+<text x="110" y="71">USB</text>
+<rect x="143" y="45" width="13" height="6" class="port"/>
+<text x="139" y="56">PRESS</text>
+<rect x="164" y="53" width="11" height="7" class="port"/>
+<text x="157" y="58">AIR</text>
+<rect x="164" y="66" width="11" height="7" class="port"/>
+<text x="153" y="71">PILOT</text>
+<rect x="164" y="80" width="11" height="7" class="port"/>
+<text x="157" y="85">12 V</text>
+<rect x="137" y="66" width="12" height="8" class="port"/>
+<text x="138" y="71">Logic</text>
+<path d="M108,69 H99 M149,44 V36 M176,56 H185 M176,69 H185 M176,83 H185" class="air"/>
+<text x="107" y="104">Selected. Short power and coil return paths.</text>
+<text x="107" y="109">Independent USB, coil and pressure access.</text></svg>

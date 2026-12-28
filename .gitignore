@@ -28,3 +28,7 @@ yarn-error.log*
 # tscircuit cache
 .tscircuit/
 .tscircuit-build-history/
+
+# Local tscircuit check diagnostics
+checks/
+*.kicad_prl

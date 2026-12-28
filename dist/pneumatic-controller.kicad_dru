@@ -1,0 +1,2 @@
+(version 1)
+(rule "Four-layer prototype copper spacing" (constraint clearance (min 0.10mm)))
