@@ -95,7 +95,7 @@ for y in (-73.5, 111.5):
 plate("Water test card", (60, 50, 0.5), (-184, 16, -40.75), card, 0.12)
 lettering("WATER TEST CARD", (-184, 1, -40.48), 3, card_ink)
 
-plate("Spray head support arm", (24, 113, 12), (-184, 72.5, 124), anodized)
+plate("Spray head support arm", (24, 100, 12), (-184, 80, 124), anodized)
 plate("Head mounting plate", (67, 8, 46), (-184, 27, 108), powder_coat, 1.6)
 lettering("SPRAY HEAD", (-184, 22.93, 113), 6, upright=True)
 lettering("PAASCHE A-AUAR-0", (-184, 22.93, 102), 4, upright=True)
