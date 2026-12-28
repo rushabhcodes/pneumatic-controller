@@ -1,11 +1,11 @@
 # RP2040 firmware
 
-The XIAO RP2040 connects as USB CDC using Earle Philhower Arduino-Pico 4.6.0. Open the serial endpoint with DTR asserted. The 115200 port setting is conventional for CDC. Flash from BOOTSEL using the UF2, then open the new CDC endpoint. Keep the 12 V cable disconnected for first flash and recovery.
+The bare RP2040 on P0.2 uses Arduino-Pico 4.6.0 with 2 MB of W25Q16JV flash and the Pico SDK USB CDC stack. Open the serial endpoint with DTR asserted. The 115200 port setting is conventional for CDC. With the 12 V cable disconnected, hold BOOT, tap RESET, then release BOOT when the RPI-RP2 volume appears. Copy the [P0.2 UF2](../dist/pneumatic-controller-p02.uf2), then open the CDC endpoint.
 
 ```sh
 arduino-cli core update-index --additional-urls https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
 arduino-cli core install rp2040:rp2040@4.6.0 --additional-urls https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
-arduino-cli compile --fqbn rp2040:rp2040:seeed_xiao_rp2040 --output-dir build/rp2040 firmware/PneumaticController
+arduino-cli compile --fqbn 'rp2040:rp2040:generic:flash=2097152_0,boot2=boot2_w25q080_4_padded_checksum,usbstack=picosdk' --output-dir build/rp2040 firmware/PneumaticController
 ```
 
 A request is one ASCII line, `id VERB\n` or `id VERB ms\n`. IDs increase from 1 through 4294967295 within a boot, including across USB reconnections. Keep the next ID in the same host process if the cable is temporarily removed. Initialize a fresh ID sequence after BOOTSEL or a confirmed MCU reset. CRLF is accepted. Decimal durations are 1 through 2000 ms. Replies and cycle records are newline-delimited JSON.

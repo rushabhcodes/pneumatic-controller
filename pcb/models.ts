@@ -1,5 +1,6 @@
-import xiaoUrl from "./models/xiao-rp2040.glb"
 import watchdogUrl from "./models/wson-8.glb"
+import usb4110Url from "./models/usb4110.glb"
+import switchUrl from "./models/pts636-switch.glb"
 
 // CAD metadata from tsci import. Rotations align packages and cable exits with
 // the land patterns in parts.tsx. The part numbers identify the model assets.
@@ -41,5 +42,11 @@ export const models = {
     modelOriginPosition: { x: 0, y: 3.465, z: 0 },
   },
   watchdog: localModel(watchdogUrl),
-  xiao: localModel(xiaoUrl),
+  rp2040: importedModel("C2040", "76b360a9d4c54384a4e47d7e5af156df", -0.02),
+  flash: importedModel("C131025", "4652e19b90fa4dbb8662aa4cba61a532", -0.069425, -90),
+  ldo: importedModel("C51118", "6d166d1d6c064b99aa79465714e989c1", -0.15, -90),
+  crystal: importedModel("C20625731", "02485e56ba8d4732a26526d2983fc729"),
+  usbC: localModel(usb4110Url),
+  button: localModel(switchUrl),
+  smallPassive: "0402",
 }

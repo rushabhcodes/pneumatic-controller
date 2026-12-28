@@ -3,7 +3,15 @@ import { models } from "./models"
 
 type Pad = readonly [pin: number, x: number, y: number, w: number, h: number, drill?: number]
 type Model = (typeof models)[keyof typeof models]
-type Land = { pads: Pad[]; width: number; height: number; z: number; bodyY?: number; model?: Model }
+type Land = {
+  pads: readonly Pad[]
+  width: number
+  height: number
+  z: number
+  bodyY?: number
+  model?: Model
+  locatingHoles?: readonly (readonly [x: number, y: number, diameter: number])[]
+}
 export type Part = {
   ref: string
   mpn: string
@@ -13,11 +21,12 @@ export type Part = {
   y: number
   rotation?: number
   flipSchematicPins?: boolean
+  allowOffBoard?: boolean
   pins: Record<number, [label: string, net?: string]>
   manual?: boolean
 }
 
-function paired(width: number, height: number, z: number, pads: Pad[], model?: Model): Land {
+export function paired(width: number, height: number, z: number, pads: Pad[], model?: Model): Land {
   return { width, height, z, pads, model }
 }
 export const r0603 = paired(1.6, 0.8, 0.55, [[1,-0.78,0,0.75,0.9],[2,0.78,0,0.75,0.9]], models.r0603)
@@ -29,6 +38,7 @@ export const sma = paired(4.5, 2.6, 2.3, [[1,-2.12,0,1.7,1.7],[2,2.12,0,1.7,1.7]
 export const smb = paired(4.65, 3.65, 2.3, [[1,-2.32,0,2.15,2.4],[2,2.32,0,2.15,2.4]], models.smb)
 export const fuse = paired(6.1, 2.5, 2.6, [[1,-2.8,0,2.3,2.7],[2,2.8,0,2.3,2.7]], models.fuse)
 export const testpoint = paired(1.15, 1.15, 0.05, [[1,0,0,1.15,1.15]])
+export const passive0402 = paired(1, 0.5, 0.55, [[1,-0.46,0,0.53,0.58],[2,0.46,0,0.53,0.58]], models.smallPassive)
 
 export function gullwing(count: number, pitch: number, span: number, length: number, width: number,
   bodyWidth: number, bodyHeight: number, height: number, model: Model, ep?: [number, number]): Land {
@@ -50,10 +60,6 @@ export const watchdogLand = gullwing(8, 0.65, 2.8, 0.6, 0.31, 3, 3, 1, models.wa
 // JST XH horizontal header, with the local +Y axis pointing toward cable entry.
 export const terminal: Land = { ...paired(7.4, 11.5, 5.75, [[1,-1.25,0,1.7,1.7,1],
   [2,1.25,0,1.7,1.7,1]], models.terminal), bodyY:3.45 }
-export const xiaoLand = paired(17.8, 21, 4.0, Array.from({length:14}, (_, i) => {
-  const left = i < 7
-  return [i+1, left ? -7.62 : 7.62, 2.54 * (left ? 3-i : i-10), 1.9, 1.9, 1.0]
-}), models.xiao)
 
 export function passive(ref: string, mpn: string, value: string, land: Land, x: number, y: number,
   a: string, b: string, rotation = 0): Part {
@@ -84,14 +90,20 @@ export function Footprint({ part }: { part: Part }) {
   const top = (land.bodyY ?? 0) + land.height/2
   const bottom = (land.bodyY ?? 0) - land.height/2
   const first = land.pads[0]
-  return <footprint insertionDirection={part.ref.startsWith("J") || part.ref === "U1" ? "from_top" : undefined}>
+  const insertionDirection = part.ref === "J5" ? "from_bottom" : part.ref.startsWith("J") ? "from_top" : undefined
+  return <footprint insertionDirection={insertionDirection}>
     <courtyardrect pcbY={land.bodyY ?? 0}
       width={Math.max(land.width, ...land.pads.map(([,x,,w]) => 2*Math.abs(x)+w)) + 0.36}
       height={Math.max(land.height, ...land.pads.map(([, ,y,,h]) => 2*Math.abs(y)+h)) + 0.36}/>
     {land.pads.map(([pin, x, y, w, h, drill]) => <Fragment key={pin}>{drill
       ? <platedhole pcbX={x} pcbY={y} shape="circle" outerDiameter={w} holeDiameter={drill} portHints={[`pin${pin}`]} />
       : <smtpad pcbX={x} pcbY={y} shape="rect" width={w} height={h} portHints={[`pin${pin}`]} />}</Fragment>)}
-    {part.ref[0] !== "R" && part.ref[0] !== "C" && !part.ref.startsWith("TP") && <>
+    {land.locatingHoles?.map(([x,y,diameter]) => <Fragment key={`${x},${y}`}>
+      <hole pcbX={x} pcbY={y} diameter={diameter}/>
+    </Fragment>)}
+    {part.ref === "U1" && <silkscreencircle pcbX={-3.85} pcbY={3.3} radius={0.15} strokeWidth={0.13}/>}
+    {part.ref === "Y1" && <silkscreencircle pcbX={first[1]} pcbY={top+0.52} radius={0.15} strokeWidth={0.13}/>}
+    {part.ref !== "U1" && part.ref !== "Y1" && !part.allowOffBoard && part.ref[0] !== "R" && part.ref[0] !== "C" && !part.ref.startsWith("TP") && <>
       <silkscreenline x1={left} y1={top+0.23} x2={-left} y2={top+0.23} strokeWidth={0.14}/>
       <silkscreenline x1={left} y1={bottom-0.23} x2={-left} y2={bottom-0.23} strokeWidth={0.14}/>
       <silkscreencircle pcbX={first[1]} pcbY={top+0.52} radius={0.15} strokeWidth={0.13}/>
@@ -99,7 +111,7 @@ export function Footprint({ part }: { part: Part }) {
   </footprint>
 }
 
-export const powerNets = new Set(["VIN", "SUPPLY_IN", "VALVE_12V", "USB_5V", "LOGIC_3V3"])
+export const powerNets = new Set(["VIN", "SUPPLY_IN", "VALVE_12V", "USB_5V", "LOGIC_3V3", "CORE_1V1", "ADC_3V3"])
 
 function schematicPinArrangement(part: Part) {
   if (part.flipSchematicPins) return { leftSide:[2], rightSide:[1] }
@@ -122,7 +134,7 @@ export function Component({ part, schX, schY, sheet }: {
   return <>
     <chip name={part.ref} manufacturerPartNumber={part.mpn || undefined} schX={schX} schY={schY} schPinArrangement={schematicPinArrangement(part)} schSheetName={sheet} schSectionName={`${sheet}Section`}
       pcbX={part.x} pcbY={part.y} pcbRotation={part.rotation ?? 0} pinLabels={pinLabels} pinAttributes={pinAttributes}
-      allowOffBoard={part.ref === "U1"}
+      allowOffBoard={part.allowOffBoard} schWidth={part.ref === "U1" ? 2.815 : undefined}
       footprint={footprint} cadModel={part.land.model ?? null}/>
     {Object.entries(part.pins).map(([pin,[, net]]) => net
       ? <Fragment key={pin}><trace from={`.${part.ref} > .pin${pin}`} to={`net.${net}`}/></Fragment>

@@ -1,2 +1,5 @@
 (version 1)
 (rule "Four-layer prototype copper spacing" (constraint clearance (min 0.10mm)))
+(rule "Prototype via drill" (condition "A.Type == 'Via'") (constraint hole_size (min 0.25mm)))
+(rule "Routed board edge" (constraint edge_clearance (min 0.35mm)))
+(rule "USB locating holes" (condition "A.memberOfFootprint('H1') || A.memberOfFootprint('H2') || B.memberOfFootprint('H1') || B.memberOfFootprint('H2')") (constraint hole_clearance (min 0.20mm)))

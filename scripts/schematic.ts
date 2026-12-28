@@ -47,7 +47,7 @@ const columns = 6
 const width = 2*gap + columns*W + (columns-1)*gap
 let y = 92
 const markup = [
-  text(gap,38,"Pneumatic Controller P0.1","title"),
+  text(gap,38,"Pneumatic Controller P0.2","title"),
   text(gap,66,"Connections use named nets. Matching net names are electrically common. Open terminals are intentionally unwired.","legend"),
 ]
 for (const block of blocks) {

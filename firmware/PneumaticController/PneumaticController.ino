@@ -2,6 +2,7 @@
 #include <cstdio>
 #include <initializer_list>
 #include "controller.h"
+#include "pins.h"
 
 using namespace pneumatic;
 Controller controller;
@@ -15,11 +16,11 @@ static bool invalidLine;
 static uint32_t lastKick, cycleReported;
 
 static void drive(Outputs out) {
-  if (!out.pilot) digitalWrite(D6, LOW);
-  if (!out.air) digitalWrite(D5, LOW);
-  digitalWrite(D4, out.arm);
-  if (out.air) digitalWrite(D5, HIGH);
-  if (out.pilot) digitalWrite(D6, HIGH);
+  if (!out.pilot) digitalWrite(pins::PILOT_REQ, LOW);
+  if (!out.air) digitalWrite(pins::AIR_REQ, LOW);
+  digitalWrite(pins::ARM_REQ, out.arm);
+  if (out.air) digitalWrite(pins::AIR_REQ, HIGH);
+  if (out.pilot) digitalWrite(pins::PILOT_REQ, HIGH);
 }
 
 static bool enqueue(const char* data, size_t size) {
@@ -108,30 +109,30 @@ static void processLine() {
 }
 
 void setup() {
-  for (int pin : {D4, D5, D6, D7}) {
+  for (int pin : {pins::ARM_REQ, pins::AIR_REQ, pins::PILOT_REQ, pins::WD_KICK}) {
     digitalWrite(pin, LOW);
     pinMode(pin, OUTPUT);
   }
-  for (int pin : {D2, D3, D8, D9, D10}) pinMode(pin, INPUT);
+  for (int pin : {pins::PRESS_OK, pins::VALVE_OK, pins::WD_OK, pins::RUN_Q, pins::USB_OK}) pinMode(pin, INPUT);
   analogReadResolution(12);
   Serial.begin(115200);
-  digitalWrite(D7, HIGH);
+  digitalWrite(pins::WD_KICK, HIGH);
 }
 
 void loop() {
   const uint32_t now = millis();
   const bool linked = static_cast<bool>(Serial);
-  const int airAdc = analogRead(A0);
-  const int pilotAdc = analogRead(A1);
-  controller.tick(now, {linked, digitalRead(D10) != 0, digitalRead(D3) != 0,
-    digitalRead(D8) != 0, digitalRead(D2) != 0, digitalRead(D9) != 0,
+  const int airAdc = analogRead(pins::AIR_ADC);
+  const int pilotAdc = analogRead(pins::PILOT_ADC);
+  controller.tick(now, {linked, digitalRead(pins::USB_OK) != 0, digitalRead(pins::VALVE_OK) != 0,
+    digitalRead(pins::WD_OK) != 0, digitalRead(pins::PRESS_OK) != 0, digitalRead(pins::RUN_Q) != 0,
     milliamps(airAdc), milliamps(pilotAdc), airAdc >= 3050, pilotAdc >= 3050});
   drive(controller.outputs());
 
   if (static_cast<uint32_t>(now - lastKick) >= 50) {
-    digitalWrite(D7, LOW);
+    digitalWrite(pins::WD_KICK, LOW);
     delayMicroseconds(2);
-    digitalWrite(D7, HIGH);
+    digitalWrite(pins::WD_KICK, HIGH);
     lastKick = now;
   }
 

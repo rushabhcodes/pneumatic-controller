@@ -60,11 +60,14 @@ for trace in by_source_trace.values():
 sources = {x["source_component_id"]: x for x in by_type["source_component"]}
 ports = {x["source_port_id"]: x for x in by_type["source_port"]}
 nets_by_pin = {}
+nets_by_port = {}
 for t in by_source_trace.values():
     for port_id in t["connected_source_port_ids"]:
         port = ports[port_id]
         if len(t["connected_source_net_ids"]) == 1:
-            nets_by_pin[(sources[port["source_component_id"]]["name"], str(port["pin_number"]))] = raw_nets[t["connected_source_net_ids"][0]]
+            net_name = raw_nets[t["connected_source_net_ids"][0]]
+            nets_by_port[port_id] = net_name
+            nets_by_pin[(sources[port["source_component_id"]]["name"], str(port["pin_number"]))] = net_name
 
 for part in parts.values():
     footprint = k.FOOTPRINT(board)
@@ -95,7 +98,7 @@ for part in parts.values():
             pad.SetAttribute(k.PAD_ATTRIB_SMD)
             pad.SetLayerSet(k.PAD.SMDMask())
             pad.SetShape(k.PAD_SHAPE_RECT)
-            if ref.startswith("TP") or (ref in ("U2","U7","U12","U13") and pin == len(land["pads"])):
+            if ref.startswith("TP") or (ref in ("U1","U2","U7","U12","U13") and pin == len(land["pads"])):
                 mask = k.PAD.SMDMask()
                 mask.RemoveLayer(k.F_Paste)
                 pad.SetLayerSet(mask)
@@ -104,7 +107,7 @@ for part in parts.values():
             pad.SetNet(board_nets[net[0]])
             assert nets_by_pin[(ref,str(pin))] == net[0], (ref,pin,net)
         # Add individual paste windows to exposed pads, leaving a diagonal web.
-        if ref in ("U2","U7","U12","U13") and pin == len(land["pads"]):
+        if ref in ("U1","U2","U7","U12","U13") and pin == len(land["pads"]):
             nx = 1 if ref == "U7" else 2
             for ix in range(nx):
                 for iy in range(2):
@@ -141,21 +144,53 @@ for idx, hole in enumerate(by_type["pcb_hole"], start=1):
     footprint.Add(pad)
     board.Add(footprint)
 
+segments = set()
+
+def track_segment(start, end, net):
+    if not start or start["layer"] != end["layer"] or (start["x"],start["y"]) == (end["x"],end["y"]):
+        return
+    a = point(start["x"],start["y"])
+    b = point(end["x"],end["y"])
+    width = mm(min(start["width"],end["width"]))
+    # Saved paths may retrace segments to reach every branch of a named net.
+    key = (net, end["layer"], width, *sorted(((a.x,a.y),(b.x,b.y))))
+    if a == b or key in segments:
+        return
+    segments.add(key)
+    track = k.PCB_TRACK(board)
+    track.SetStart(a)
+    track.SetEnd(b)
+    track.SetWidth(width)
+    track.SetLayer(layers[end["layer"]])
+    track.SetNet(board_nets[net])
+    board.Add(track)
+
+via_dimensions = {
+    (round(v["x"],6),round(v["y"],6)): (v["outer_diameter"],v["hole_diameter"])
+    for v in by_type.get("pcb_via", [])
+}
 vias = {}
 for trace in by_type.get("pcb_trace", []):
     source = by_source_trace.get(trace.get("source_trace_id"), {})
     named = source.get("connected_source_net_ids", [])
     net = next((raw_nets[n] for n in named), None)
     net = net or trace_by_key.get(trace.get("subcircuit_connectivity_map_key"))
-    trace_net_id = trace.get("source_net_id")
-    net = net or raw_nets.get(trace_net_id)
+    net = net or raw_nets.get(trace.get("source_net_id"))
+    net = net or raw_nets.get(trace.get("connection_name"))
+    if net is None:
+        endpoint_nets = {nets_by_port.get(port) for port in source.get("connected_source_port_ids", [])}
+        if len(endpoint_nets) == 1:
+            net = endpoint_nets.pop()
     if net is None:
         raise ValueError(f"Unresolved copper net in {trace['pcb_trace_id']} (keys {list(trace)})")
     previous = None
     for item in trace["route"]:
-        x, y = item["x"], item["y"]
         if item["route_type"] == "via":
+            x, y = item["x"], item["y"]
             key = (round(x,6), round(y,6))
+            if previous:
+                track_segment(previous, {**previous, "x":x, "y":y, "layer":item["from_layer"]}, net)
+                previous = {**previous, "x":x, "y":y, "layer":item["to_layer"]}
             if key in vias:
                 assert vias[key] == net
             else:
@@ -164,22 +199,18 @@ for trace in by_type.get("pcb_trace", []):
                 via.SetPosition(point(x,y))
                 via.SetViaType(k.VIATYPE_THROUGH)
                 via.SetLayerPair(k.F_Cu,k.B_Cu)
-                via.SetWidth(k.F_Cu, mm(item.get("via_diameter") or 0.65))
-                via.SetDrill(mm(item.get("via_hole_diameter") or 0.30))
+                diameter, drill = via_dimensions.get(key, (0.65, 0.30))
+                via.SetWidth(k.F_Cu, mm(item.get("via_diameter") or diameter))
+                via.SetDrill(mm(item.get("via_hole_diameter") or drill))
                 via.SetFrontTentingMode(k.TENTING_MODE_TENTED)
                 via.SetBackTentingMode(k.TENTING_MODE_TENTED)
                 via.SetNet(board_nets[net])
                 board.Add(via)
         elif item["route_type"] == "wire":
-            if previous and previous["layer"] == item["layer"] and (previous["x"],previous["y"]) != (x,y):
-                track = k.PCB_TRACK(board)
-                track.SetStart(point(previous["x"],previous["y"]))
-                track.SetEnd(point(x,y))
-                track.SetWidth(mm(min(previous["width"],item["width"])))
-                track.SetLayer(layers[item["layer"]])
-                track.SetNet(board_nets[net])
-                board.Add(track)
+            track_segment(previous, item, net)
             previous = item
+        elif item["route_type"] == "through_obstacle":
+            previous = None
 
 source_vias = {(round(v["x"],6),round(v["y"],6)) for v in by_type.get("pcb_via", [])}
 if source_vias - set(vias):
@@ -207,10 +238,14 @@ for footprint in board.GetFootprints():
     '(uri "${KIPRJMOD}/PneumaticController.pretty") (options "") (descr "Generated from tsCircuit")))\n'
 )
 k.SaveBoard(str(p), board)
-# 0.10 mm is the prototype fabricator's 4-layer copper limit. The tscircuit
-# routing target is 0.15 mm at pad escapes; the tightest via gap is 0.11 mm.
+# Four-layer prototype constraints, including the USB locating holes.
 p.with_suffix(".kicad_dru").write_text(
-    '(version 1)\n(rule "Four-layer prototype copper spacing" (constraint clearance (min 0.10mm)))\n'
+    '(version 1)\n'
+    '(rule "Four-layer prototype copper spacing" (constraint clearance (min 0.10mm)))\n'
+    '(rule "Prototype via drill" (condition "A.Type == \'Via\'") (constraint hole_size (min 0.25mm)))\n'
+    '(rule "Routed board edge" (constraint edge_clearance (min 0.35mm)))\n'
+    '(rule "USB locating holes" (condition "A.memberOfFootprint(\'H1\') || A.memberOfFootprint(\'H2\') || B.memberOfFootprint(\'H1\') || B.memberOfFootprint(\'H2\')") '
+    '(constraint hole_clearance (min 0.20mm)))\n'
 )
 
 print(f"KiCad export: {len(nets_by_pin)} source-connected pads, {len(vias)} unique routed via positions")

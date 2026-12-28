@@ -22,7 +22,7 @@ const svg = (width:number,height:number,content:string) =>
 
 const boardX = 50, boardY = 46
 const pcb = [
-  title(7,8,"P0.1 PCB and PILOT fit template"),
+  title(7,8,"P0.2 PCB and PILOT fit template"),
   note(7,13,"Print at 100%. Check the printed rule before transferring any dimensions."),
   rect(boardX-34,boardY-26,boardSize.width,boardSize.height),
   ...mountHoles.map(([x,y]) => circle(boardX+x, boardY-y, 1.6)),
@@ -143,7 +143,7 @@ for (let i=0;i<mountHoles.length;i++) {
   const [x,y] = mountHoles[i]
   box(`Standoff ${i+1} keepout`,x,y,-4.6,5.8,5.8,6,0,[0.65,0.65,0.66,1])
 }
-box("XIAO USB-C plug keepout",-40,1.5,2.65,12,9,5,0,[0.53,0.55,0.59,1])
+box("Board USB-C plug keepout",-40,1.5,2.65,12,9,5,0,[0.53,0.55,0.59,1])
 const v = Buffer.from(Float32Array.from(vertices).buffer)
 const t = Buffer.from(Uint16Array.from(triangles).buffer)
 const gltf = {

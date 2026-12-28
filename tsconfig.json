@@ -10,5 +10,5 @@
     "noEmit": true,
     "types": ["bun"]
   },
-  "include": ["index.circuit.tsx", "pcb/**/*.ts", "pcb/**/*.tsx", "scripts/**/*.ts", "scripts/**/*.tsx"]
+  "include": ["index.circuit.tsx", "assembly/**/*.tsx", "pcb/**/*.ts", "pcb/**/*.tsx", "scripts/**/*.ts", "scripts/**/*.tsx"]
 }

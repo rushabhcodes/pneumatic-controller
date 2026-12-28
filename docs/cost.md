@@ -1,6 +1,6 @@
 # P0.1 cost planning
 
-Budget in USD on 2026-12-27. This worksheet uses per-part budgeting assumptions, not vendor PCB or assembly quotes. Order quantity one can incur a panel minimum. Confirm live MPN pricing, source availability, attrition, substitutions and assembly setup with a supplier before release. Parts are listed individually with editable quantities and distributor lookup links. [Per-MPN cost CSV](board-cost-estimate.csv) · [Exact board BOM](../dist/bom.csv) · [PCB/assembly price reference](https://jlcpcb.com/pcb-assembly)
+P0.1 budget in USD on 2026-12-27. P0.2 replaces the module with an RP2040 and support parts. A revised cost estimate is pending. This worksheet uses per-part budgeting assumptions, not vendor PCB or assembly quotes. Order quantity one can incur a panel minimum. Confirm live MPN pricing, source availability, attrition, substitutions and assembly setup with a supplier before release. Parts are listed individually with editable quantities and distributor lookup links. [Per-MPN cost CSV](board-cost-estimate.csv) · [Exact board BOM](../dist/bom.csv) · [PCB/assembly price reference](https://jlcpcb.com/pcb-assembly)
 
 | Per assembled controller | 1 unit | 100 units, per unit |
 | --- | ---: | ---: |

@@ -145,13 +145,14 @@ for file, method in [("F_Mask.gts","GetFrontTentingMode"),("B_Mask.gbs","GetBack
 drc = json.loads((dist/"kicad-drc.json").read_text())
 counts = Counter(item["severity"] for item in drc["violations"])
 summary = {
-    "revision":"P0.1",
+    "revision":"P0.2",
     "schematic_nets_with_copper_pads":len(set(expected_nets.values())),
     "source_connected_pads_matching_gerber":len(expected_nets),
     "kicad_tracks_matching_gerber":tracks,
     "routed_vias_matching_all_four_copper_layers":via_flashes//4,
     "plated_drills_matching_circuit_json":sum(plated.values()),
-    "mounting_drills_matching_circuit_json":sum(nonplated.values()),
+    "mounting_drills_matching_circuit_json":sum(1 for e in circuit if e["type"] == "pcb_hole" and not e.get("pcb_component_id")),
+    "nonplated_drills_matching_circuit_json":sum(nonplated.values()),
     "placement_rows_matching_kicad":len(placement_rows),
     "unrouted_connections":len(drc["unconnected_items"]),
     "kicad_drc_errors":counts["error"],
