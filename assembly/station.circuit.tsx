@@ -1,8 +1,10 @@
 import { assembly } from "tscircuit"
 import PneumaticController from "../index.circuit"
 import stationFrame from "./mechanical/station-frame.glb"
+import enclosureBase from "./mechanical/controller-case-cable-openings.glb"
+import stationHardware from "./mechanical/station-hardware.glb"
+import routedServices from "./mechanical/station-routed-services.glb"
 import pressureRegulator from "./vendor/clippard-mar-1-6.glb"
-import enclosureBase from "./vendor/hammond-1554fgy-base.glb"
 import clearEnclosureLid from "./vendor/hammond-1554f2gycl-lid.glb"
 
 const meterYUpModel = {
@@ -23,8 +25,18 @@ export default function StationAssembly() {
       cadModel={{ ...meterYUpModel, glbUrl: stationFrame }}
     />
     <assembly.subassembly
+      name="station_hardware"
+      displayName="Provisional valves, spray head, cup, fittings, and service connectors"
+      cadModel={{ ...meterYUpModel, glbUrl: stationHardware }}
+    />
+    <assembly.subassembly
+      name="station_routed_services"
+      displayName="Power, USB, valve and pressure wiring, air hoses, and water feed"
+      cadModel={{ ...meterYUpModel, glbUrl: routedServices }}
+    />
+    <assembly.subassembly
       name="controller_enclosure_base"
-      displayName="Hammond 1554F polycarbonate enclosure base"
+      displayName="Hammond 1554F enclosure base with provisional cable openings"
       purchaseUrls={["https://www.hammfg.com/part/1554F2GYCL"]}
       cadModel={{ ...meterYUpModel, glbUrl: enclosureBase }}
     />
