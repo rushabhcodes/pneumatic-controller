@@ -13,8 +13,8 @@ const meterYUpModel = {
   modelOriginPosition: { x: 0, y: 0, z: 0 },
 }
 
-// Blender's rear rail at Y = 109 mm is Z = -0.109 m in the exported glTF.
-const regulatorRailPcbY = -109
+// The regulator rail is Y = 117 mm in the fixture's Blender coordinates.
+const regulatorRailPcbY = -117
 
 export default function StationAssembly() {
   return <assembly.device name="pneumatic_station">
@@ -36,7 +36,7 @@ export default function StationAssembly() {
     />
     <assembly.subassembly
       name="controller_enclosure_base"
-      displayName="Hammond 1554F enclosure base with provisional cable openings"
+      displayName="Hammond 1554F enclosure base with a right-side harness service opening"
       purchaseUrls={["https://www.hammfg.com/part/1554F2GYCL"]}
       cadModel={{ ...meterYUpModel, glbUrl: enclosureBase }}
     />
@@ -52,7 +52,7 @@ export default function StationAssembly() {
       cadModel={{
         ...meterYUpModel,
         glbUrl: pressureRegulator,
-        positionOffset: { x: -35, y: regulatorRailPcbY, z: 49 },
+        positionOffset: { x: 8, y: regulatorRailPcbY, z: 62 },
       }}
     />
     <assembly.subassembly
@@ -62,7 +62,7 @@ export default function StationAssembly() {
       cadModel={{
         ...meterYUpModel,
         glbUrl: pressureRegulator,
-        positionOffset: { x: 44, y: regulatorRailPcbY, z: 49 },
+        positionOffset: { x: 59, y: regulatorRailPcbY, z: 62 },
       }}
     />
   </assembly.device>

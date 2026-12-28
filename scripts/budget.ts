@@ -26,6 +26,7 @@ console.log(JSON.stringify({
     {coils:"AIR 2.5 W only",nominalA:2.5/12,coldHighLineA:worstCurrent(2.5)},
     {coils:"AIR 2.5 W + PILOT 2.5 W",nominalA:5/12,coldHighLineA:2*worstCurrent(2.5)},
     {coils:"AIR 6.5 W + PILOT 2.5 W",nominalA:9/12,coldHighLineA:worstCurrent(6.5)+worstCurrent(2.5)},
+    {coils:"AIR 7.0 W only",nominalA:7/12,coldHighLineA:worstCurrent(7)},
     {coils:"AIR 6.5 W + PILOT 6.5 W",nominalA:13/12,coldHighLineA:2*worstCurrent(6.5)},
   ],
   railMonitorNominalV:{

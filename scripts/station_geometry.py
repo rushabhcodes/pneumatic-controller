@@ -23,7 +23,11 @@ def cylinder(name, start, end, diameter, finish=None, sides=32):
 
 def cut_opening(body, start, end, diameter):
     tool = cylinder("Clearance cutter", start, end, diameter)
-    modifier = body.modifiers.new("Cable or tube opening", "BOOLEAN")
+    cut_with(body, tool)
+
+
+def cut_with(body, tool):
+    modifier = body.modifiers.new("Service opening", "BOOLEAN")
     modifier.object = tool
     modifier.operation = "DIFFERENCE"
     bpy.context.view_layer.objects.active = body
@@ -41,10 +45,11 @@ def weld_cad_shell(obj):
 
 
 # Openings sit on the straight sections of the tubes through the walls.
-DIVIDER_OPENINGS = ((64, 103, 10), (79, 75, 8), (-50, 43, 9))
+DIVIDER_OPENINGS = ((66, 55, 10), (101, 47, 8), (-43, 55, 9))
 RIGHT_GLANDS = ((16, 4.8), (-15.5, 4.8), (0, 4.8))
 PRESS_GLAND = (-3.8, 4.8)
 USB_GLAND = (-1.5, 2.9)
+REGULATOR_CENTERS = ((8, 117, 62), (59, 117, 62))
 
 
 def material(name, rgb, *, metal=0, alpha=1):

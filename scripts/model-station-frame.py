@@ -10,7 +10,7 @@ import sys
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from station_geometry import DIVIDER_OPENINGS, cut_opening, lettering, material, plate
+from station_geometry import REGULATOR_CENTERS, DIVIDER_OPENINGS, cut_opening, lettering, material, plate
 
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -52,27 +52,30 @@ for x in (-272.5, -94.5):
     plate("Tray side", (3, 188, 11), (x, 19, -35.5), tray_finish, 0.6)
 for y in (-73.5, 111.5):
     plate("Tray end", (175, 3, 11), (-183.5, y, -35.5), tray_finish, 0.6)
-plate("Water test card", (60, 50, 0.5), (-184, 16, -40.75), card, 0.12)
-lettering("WATER TEST CARD", (-184, 1, -40.48), 3, card_ink)
+plate("Water test card", (60, 50, 0.5), (-156, 27, -40.75), card, 0.12)
+lettering("WATER TEST CARD", (-156, 12, -40.48), 3, card_ink)
 
-plate("Spray head support arm", (24, 100, 12), (-184, 80, 124), anodized)
-plate("Head mounting plate", (67, 8, 46), (-184, 27, 108), powder_coat, 1.6)
-lettering("SPRAY HEAD", (-184, 22.93, 113), 6, label_ink, upright=True)
-lettering("PAASCHE A-AUAR-0", (-184, 22.93, 102), 4, label_ink, upright=True)
-plate("Pressure switch mounting tab", (41, 8, 23), (-131, 27, 110), powder_coat)
-lettering("PRESS", (-131, 22.93, 117), 4, label_ink, upright=True)
-plate("Cup support arm", (16, 44, 8), (-235, 108, 132), anodized)
-for x in (-253, -217):
+plate("Spray head support arm", (24, 80, 12), (-156, 90, 124), anodized)
+plate("Head mounting plate", (67, 8, 46), (-156, 47, 108), powder_coat, 1.6)
+lettering("SPRAY HEAD", (-156, 42.93, 113), 6, label_ink, upright=True)
+lettering("PAASCHE A-AUAR-0", (-156, 42.93, 102), 4, label_ink, upright=True)
+plate("Pressure switch mounting tab", (41, 8, 23), (-105, 47, 110), powder_coat)
+lettering("PRESS", (-105, 42.93, 117), 4, label_ink, upright=True)
+plate("Cup support arm", (16, 44, 8), (-207, 108, 132), anodized)
+for x in (-225, -189):
     plate("Cup support saddle", (20, 25, 3), (x, 82, 137), inset, 1)
-plate("Cup support bridge", (56, 8, 3), (-235, 92, 137), inset, 1)
+plate("Cup support bridge", (56, 8, 3), (-207, 92, 137), inset, 1)
 
-# Attach the regulator supports to the rail behind the bodies so the
-# bottom inlet and side outlet remain accessible.
-for channel, x in (("AIR", -35), ("PILOT", 44)):
-    plate(f"{channel} valve mount", (61, 20, 37), (x, 120, 15), powder_coat, 2)
-    plate(f"{channel} regulator bracket post", (18, 7, 55), (x, 130, 75), tray_finish)
-    plate(f"{channel} regulator bracket saddle", (17, 15, 4), (x, 119, 98), tray_finish)
-    lettering(channel, (x, 127, 103), 3.6, inset)
+# One divider-side carrier supports both valve saddles off the rear rail.
+plate("Divider-side pneumatic carrier", (12, 78, 12), (-66, 103, 29), anodized, 1.3)
+plate("Carrier rear cleat", (19, 18, 23), (-66, 132, 39.5), anodized)
+plate("AIR valve saddle", (46, 25, 12), (-43, 66, 40), powder_coat, 1.5)
+plate("PILOT valve saddle", (37, 23, 4.5), (-48, 101, 35.25), powder_coat, 1)
+
+for channel, (x, y, z) in zip(("AIR", "PILOT"), REGULATOR_CENTERS, strict=True):
+    plate(f"{channel} regulator bracket post", (17, 7, 57), (x, y+13, z+18.5), tray_finish)
+    plate(f"{channel} regulator bracket saddle", (17, 14, 4), (x, y+11, z+46), tray_finish)
+    lettering(channel, (x, y+15, z+48.02), 3.2, inset)
 
 # The removable shelf supports the Hammond enclosure on the dry side.
 plate("Controller service shelf", (146, 112, 5), (0, 0, -14.5), powder_coat, 2.5)

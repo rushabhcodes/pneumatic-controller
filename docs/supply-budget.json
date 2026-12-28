@@ -32,6 +32,11 @@
       "coldHighLineA": 0.9315534331813905
     },
     {
+      "coils": "AIR 7.0 W only",
+      "nominalA": 0.5833333333333334,
+      "coldHighLineA": 0.7245415591410815
+    },
+    {
       "coils": "AIR 6.5 W + PILOT 6.5 W",
       "nominalA": 1.0833333333333333,
       "coldHighLineA": 1.3455771812620085
